@@ -1,498 +1,67 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Kush — PirateRuler.com</title>
-<meta name="description" content="Typing Test by PirateRuler — fast, privacy-first typing speed & accuracy tester. No tracking. Works in-browser." />
-<meta name="theme-color" content="#071225" />
-<link rel="icon" href="https://pirateruler.com/static/pr-logo.png" type="image/png">
-<link rel="apple-touch-icon" href="https://pirateruler.com/static/pr-logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captain Jack Sparrow</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-<style>
-  /* -------------------------
-     Design tokens (easy to tweak)
-     ------------------------- */
-  :root{
-    --space: 16px;
-    --radius: 14px;
-    --text-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Helvetica Neue";
-    --accent-a: #6b7dff; /* tweak this */
-    --accent-b: #7b4bff; /* tweak this */
-    --accent-c: #ff5aa4;
-    --bg: linear-gradient(180deg,#061028 0%, #071225 50%);
-    --card-dark: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    --glass: rgba(255,255,255,0.03);
-    --muted: #98a7bf;
-    --muted-2: rgba(233,241,255,0.14);
-    --text: #e9f1ff;
-    --radius-lg: 22px;
-    --shadow-lg: 0 20px 50px rgba(2,8,20,0.6);
-    --shadow-soft: 0 10px 30px rgba(2,8,20,0.35);
-    --max-width: 1100px;
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
 
-    /* offcanvas background default (dark) - solid-ish */
-    --offcanvas-bg: #061028;
-    --offcanvas-link-bg: rgba(255,255,255,0.02);
-  }
+    .container {
+      max-width: 700px;
+      width: 100%;
+    }
 
-  /* Light theme */
-  html.light {
-    --bg: linear-gradient(180deg,#f7fbfe,#f3f7fb);
-    --card-dark: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
-    --glass: rgba(11,17,28,0.03);
-    --muted: #6b7480;
-    --muted-2: rgba(11,17,36,0.06);
-    --text: #071225;
-    --shadow-lg: 0 18px 50px rgba(3,12,30,0.06);
-    --shadow-soft: 0 8px 24px rgba(3,12,30,0.06);
+    .ship-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
 
-    /* offcanvas in light: solid white */
-    --offcanvas-bg: #ffffff;
-    --offcanvas-link-bg: rgba(11,17,36,0.03);
-  }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #f59e0b;
+    }
 
-  /* basic reset */
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;
-    font-family:var(--text-sans);
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    color:var(--text);
-    background:var(--bg);
-    padding:var(--space);
-    line-height:1.45;
-  }
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;height:auto;display:block}
-
-  .wrap{max-width:var(--max-width);margin:0 auto;padding-bottom:60px}
-
-  /* header */
-  header {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:12px;
-    border-radius:12px;
-    background:transparent;
-    margin-bottom:12px;
-  }
-  .brand {display:flex; gap:12px; align-items:center}
-  .logo {
-    width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,var(--accent-a),var(--accent-b)); color:white; font-weight:900; font-size:18px;
-    box-shadow:var(--shadow-soft);
-    flex-shrink:0;
-  }
-  .brand .title {font-weight:800; font-size:16px; margin-bottom:2px}
-  .brand .sub {font-size:12px;color:var(--muted)}
-
-  /* header controls */
-  .controls {display:flex;gap:10px;align-items:center}
-  .theme-btn{
-    display:inline-flex;align-items:center;justify-content:center;padding:10px;border-radius:999px;background:var(--card-dark);border:0;
-    width:48px;height:48px;box-shadow:var(--shadow-soft);cursor:pointer;color:var(--text);
-  }
-  .hamb {
-    width:48px;height:48px;border-radius:12px; display:flex; align-items:center; justify-content:center;
-    background:var(--card-dark); box-shadow:var(--shadow-soft); border:0; cursor:pointer; color:var(--text);
-  }
-  .hamb svg{width:20px;height:20px; fill:none; stroke:currentColor; stroke-width:2}
-
-  /* hero */
-  .hero {
-    border-radius:18px;
-    padding:28px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    box-shadow:var(--shadow-lg);
-    text-align:center;
-    position:relative;
-    overflow:visible;
-  }
-  .kicker {
-    display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    color:var(--muted); font-weight:700;font-size:13px;margin-bottom:12px;
-  }
-  .h1 {font-size:34px;font-weight:900; margin:6px 0 8px; line-height:1.03; letter-spacing:-0.02em}
-  .lead {max-width:920px;margin:0 auto;color:var(--muted); font-size:15px}
-
-  .hero-cta {margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn-primary {
-    background:linear-gradient(90deg,var(--accent-a),var(--accent-b));
-    color:white;padding:14px 26px;border-radius:14px;font-weight:900;border:0;box-shadow:0 18px 40px rgba(107,93,255,0.18);
-    display:inline-flex;align-items:center;gap:10px;font-size:16px
-  }
-  .btn-ghost {
-    background:transparent;border:1px solid var(--muted-2); padding:12px 18px;border-radius:12px;color:var(--muted);font-weight:800;
-  }
-
-  /* stats bar */
-  .stats {display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
-  .stat {
-    padding:12px 18px;border-radius:12px;background:var(--card-dark); box-shadow:var(--shadow-soft);
-    min-width:120px;text-align:center;
-  }
-  .stat .num{font-weight:900;font-size:16px}
-  .stat .lbl{font-size:13px;color:var(--muted);margin-top:4px}
-
-  /* layout */
-  .main-grid {display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:22px;align-items:start}
-  @media(max-width:980px){ .main-grid{ grid-template-columns: 1fr } .hero .h1{font-size:28px} }
-
-  .panel {background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px; padding:18px; box-shadow:var(--shadow-soft)}
-  h2.section {margin:0 0 8px 0;font-size:20px;font-weight:900}
-
-  /* features cards (like QR site) */
-  .features {display:grid;grid-template-columns:1fr;gap:12px}
-  .feature {
-    display:flex;gap:14px;align-items:center;padding:16px;border-radius:12px;background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
-    border:1px solid rgba(255,255,255,0.02);
-  }
-  .feature .ic {
-    width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent-a),var(--accent-b));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;
-  }
-  .feature h4{margin:0;font-weight:900}
-  .feature p{margin:6px 0 0;color:var(--muted)}
-
-  /* use-cases grid (cards) */
-  .usecases {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .uc{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); box-shadow:var(--shadow-soft); text-align:center}
-  .uc .uc-icon {width:56px;height:56px;border-radius:12px;margin:0 auto 10px;background:linear-gradient(135deg,var(--accent-b),var(--accent-a));display:flex;align-items:center;justify-content:center;color:white;font-weight:900}
-
-  /* testimonials */
-  .testimonials {display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-  .tm {padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));}
-  .tm p {margin:0;color:var(--muted)}
-  .tm .who {margin-top:12px;font-weight:800}
-
-  /* FAQ */
-  .faq {margin-top:16px}
-  .q {padding:12px;border-radius:10px;background:var(--card-dark);margin-bottom:8px}
-  .q h4{margin:0;font-size:15px}
-  .q p{margin:6px 0 0;color:var(--muted);font-size:14px}
-
-  /* right column */
-  .right-col {position:relative}
-  .preview-card {border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.02));box-shadow:var(--shadow-soft)}
-  .mini-cta {display:block;margin-top:16px;padding:12px;border-radius:12px;background:linear-gradient(90deg,var(--accent-a),var(--accent-b));text-align:center;color:white;font-weight:900}
-
-  /* footer */
-  footer {margin-top:28px;text-align:center}
-  footer .visit {display:inline-block;padding:12px 20px;border-radius:999px;background:linear-gradient(90deg,var(--accent-c),var(--accent-a));color:white;font-weight:800;box-shadow:0 14px 40px rgba(139,60,140,0.14)}
-  footer small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
-
-  /* off-canvas sidebar - NOTE: background uses solid --offcanvas-bg to avoid transparency */
-  .offcanvas {
-    position:fixed;
-    right:12px;
-    top:12px;
-    width:340px;
-    max-width:92vw;
-    background:var(--offcanvas-bg);
-    border-radius:14px;
-    padding:14px;
-    box-shadow:var(--shadow-lg);
-    transform:translateX(120%);
-    transition:transform .28s ease;
-    z-index:200;
-    /* ensure text color contrasts */
-    color:var(--text);
-    border: 1px solid rgba(0,0,0,0.06);
-  }
-  .offcanvas.open{transform:translateX(0)}
-  .offcanvas h3{margin:0 0 8px 0}
-  .offcanvas a{
-    display:block;
-    padding:10px;
-    border-radius:10px;
-    color:var(--text);
-    font-weight:800;
-    margin-bottom:6px;
-    background:var(--offcanvas-link-bg);
-    border: 0;
-  }
-
-  /* small screens */
-  @media(max-width:720px){
-    .usecases {grid-template-columns:1fr}
-    .main-grid{grid-template-columns:1fr}
-    .hero {padding:20px}
-    .h1{font-size:26px}
-    .offcanvas { right:8px; top:8px; width:92vw; max-width:none; }
-  }
-</style>
+    p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+  </style>
 </head>
-<!-- initial class here is 'light' so the site loads light by default.
-     JS will set the <html> class according to localStorage (and toggle it later). -->
-<body class="">
-  <div class="wrap">
-    <!-- header -->
-    <header>
-      <div class="brand">
-        <div class="logo" aria-hidden="true">PR</div>
-        <div>
-          <div class="title">Typing Test</div>
-          <div class="sub">by PirateRuler.com</div>
-        </div>
-      </div>
+<body>
 
-      <div class="controls" role="navigation" aria-label="Header controls">
-        <!-- theme: just icon -->
-        <button id="toggleTheme" class="theme-btn" title="Toggle theme" aria-pressed="false">☀️</button>
-
-        <!-- hamburger: icon only -->
-        <button id="openMenu" class="hamb" aria-controls="menu" aria-expanded="false" title="Open menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="kicker">Trusted by developers & learners</div>
-      <h1 id="hero-title" class="h1">Measure typing speed & accuracy — private, instant</h1>
-      <p class="lead">Practice short drills or full passages. Offline-by-default, privacy-first, perfect for streamers, students, and hiring tests. No accounts, no tracking.</p>
-
-      <div class="hero-cta">
-        <a class="btn-primary" href="/typing-test.html" aria-label="Start typing test">Start Typing Test — Free</a>
-        <button class="btn-ghost" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">Read FAQ</button>
-      </div>
-
-      <div class="stats" aria-hidden="true">
-        <div class="stat"><div class="num">100k+</div><div class="lbl">Active users</div></div>
-        <div class="stat"><div class="num">500k+</div><div class="lbl">Tests generated</div></div>
-        <div class="stat"><div class="num">99.9%</div><div class="lbl">Uptime</div></div>
-      </div>
-    </section>
-
-    <!-- main content -->
-    <div class="main-grid">
-      <!-- left -->
-      <div>
-        <section class="panel">
-          <h2 class="section">Powerful features</h2>
-          <p class="muted">Everything runs in your browser — fast, secure and private. Export results, schedule daily drills, and improve your accuracy with per-character feedback.</p>
-
-          <div class="features" aria-hidden="false" style="margin-top:12px">
-            <div class="feature">
-              <div class="ic">⚡</div>
-              <div>
-                <h4>Instant & offline-first</h4>
-                <p>Runs locally — test speed without server latency. Perfect for low-bandwidth environments.</p>
-              </div>
-            </div>
-
-            <div class="feature">
-              <div class="ic">🔒</div>
-              <div>
-                <h4>Privacy-first</h4>
-                <p>Results stay in your browser. Export only when you want it — no accounts required.</p>
-              </div>
-            </div>
-
-            <div class="feature">
-              <div class="ic">📊</div>
-              <div>
-                <h4>Detailed scoring</h4>
-                <p>Per-character accuracy, WPM breakdown, and error heatmaps help you fix weak keys.</p>
-              </div>
-            </div>
-
-            <div class="feature">
-              <div class="ic">🎯</div>
-              <div>
-                <h4>Practice modes & drills</h4>
-                <p>Timed (30/60/120s), long passages, daily drill scheduling and custom text support.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel" style="margin-top:14px">
-          <h2 class="section">Where people use it</h2>
-          <div class="usecases">
-            <div class="uc">
-              <div class="uc-icon">💼</div>
-              <h4>Hiring tests</h4>
-              <p class="muted">Quick, unbiased typing and accuracy tests for interviews and assessments.</p>
-            </div>
-            <div class="uc">
-              <div class="uc-icon">🎥</div>
-              <h4>Streamers & creators</h4>
-              <p class="muted">Show live WPM overlays and challenge viewers with public passages.</p>
-            </div>
-            <div class="uc">
-              <div class="uc-icon">🏫</div>
-              <h4>Students</h4>
-              <p class="muted">Daily drills and progress tracking to build speed and reduce errors.</p>
-            </div>
-            <div class="uc">
-              <div class="uc-icon">🧰</div>
-              <h4>Developers</h4>
-              <p class="muted">Simple, privacy-safe tests to benchmark keyboard performance and layout changes.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel" style="margin-top:14px">
-          <h2 class="section">Practice examples</h2>
-          <p class="muted">Tap any preset — or paste your own text on the test page.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-            <button class="btn-ghost" onclick="startWith('The quick brown fox jumps over the lazy dog')">Pangram — 30s</button>
-            <button class="btn-ghost" onclick="startWith('Practice daily: consistency beats intensity when learning to type')">Phrase — 60s</button>
-            <button class="btn-ghost" onclick="startWith('Tech headlines move fast — reading and typing help retention')">Tech — 60s</button>
-            <button class="btn-ghost" onclick="startWith('A long practice passage focusing on accuracy and even rhythm throughout your test')">Long — 120s</button>
-          </div>
-        </section>
-
-        <section class="panel" id="testimonials" style="margin-top:14px">
-          <h2 class="section">What people say</h2>
-          <div class="testimonials">
-            <div class="tm">
-              <p>“I improved from 62 to 85 WPM in 3 weeks using the daily drills — the error map is genius.”</p>
-              <div class="who">— Aisha, streamer</div>
-            </div>
-            <div class="tm">
-              <p>“No signup, no tracking — exactly what we needed for blind hiring tests.”</p>
-              <div class="who">— Dev hiring lead, FinTech</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel" id="faq" style="margin-top:14px">
-          <h2 class="section">FAQ</h2>
-          <div class="faq">
-            <div class="q">
-              <h4>Is my data stored on a server?</h4>
-              <p>No. All results and typing data are kept in your browser unless you export them manually.</p>
-            </div>
-            <div class="q">
-              <h4>Can I use custom text?</h4>
-              <p>Yes — paste any passage on the test page, set duration, and start typing.</p>
-            </div>
-            <div class="q">
-              <h4>Does it work offline?</h4>
-              <p>If you've loaded the app, tests run locally. Some external assets may need a connection initially.</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- right column -->
-      <aside class="right-col" aria-label="Sidebar content">
-        <div class="preview-card panel">
-          <h3 style="margin-top:0">Try a quick drill</h3>
-          <p class="muted">Start a 60s practice — immediate results. Export CSV when done.</p>
-          <a class="mini-cta" href="/typing-test.html?q=Type%20this%20sample%20text">Start 60s practice →</a>
-
-          <div style="margin-top:14px">
-            <h4 style="margin:0 0 6px 0">Quick settings</h4>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-              <div style="background:var(--card-dark);padding:10px;border-radius:10px;font-weight:800">Theme: <span id="miniTheme">Light</span></div>
-              <div style="background:var(--card-dark);padding:10px;border-radius:10px;font-weight:800">Privacy: Browser only</div>
-              <div style="background:var(--card-dark);padding:10px;border-radius:10px;font-weight:800">Export: CSV / JSON</div>
-            </div>
-          </div>
-        </div>
-
-        <div style="height:12px"></div>
-
-        <div class="panel">
-          <h3 style="margin:0 0 8px 0">Ready to get serious?</h3>
-          <p class="muted">Upgrade your typing with structured drills and progress tracking. Built for professionals and learners.</p>
-          <a class="mini-cta" href="/typing-test.html">Start Training →</a>
-        </div>
-      </aside>
-    </div>
-
-    <!-- footer -->
-    <footer>
-      <a class="visit" href="https://pirateruler.com" target="_blank" rel="noopener noreferrer">Visit PirateRuler.com</a>
-      <small id="copyright" style="display:block;margin-top:12px;color:var(--muted)">© <span id="year"></span> PirateRuler — Typing Test. Privacy-first, browser-only.</small>
-    </footer>
+  <div class="container">
+    <img 
+      class="ship-img" 
+      src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=80" 
+      alt="Pirate Ship on the Open Sea" 
+    />
+    <h1>Captain Jack Sparrow</h1>
+    <p>Sailing the open seas in search of freedom, adventure, and the horizon.</p>
   </div>
 
-  <!-- offcanvas menu -->
-  <div id="menu" class="offcanvas" role="dialog" aria-hidden="true" aria-label="Site menu">
-    <h3>Menu</h3>
-    <p class="muted" style="margin-top:0;margin-bottom:10px">Quick links & actions</p>
-    <a href="/typing-test.html">Start Test</a>
-    <a href="https://pirateruler.com/post/about.html" target="_blank">About</a>
-    <a href="https://pirateruler.com/post/privacy.html" target="_blank">Privacy</a>
-    <a href="https://pirateruler.com/post/contact.html" target="_blank">Contact</a>
-    <a href="https://pirateruler.com/post/terms.html" target="_blank">Terms</a>
-    <div style="height:12px"></div>
-    <button id="closeMenu" style="padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,#fff, #ddd);width:100%;font-weight:800">Close</button>
-  </div>
-
-<script>
-  // year
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // theme toggle: toggles between dark and light classes on <html> (not body)
-  const docEl = document.documentElement; // <html>
-  const toggle = document.getElementById('toggleTheme');
-  const miniTheme = document.getElementById('miniTheme');
-
-  // INIT: prefer localStorage if set, otherwise default to LIGHT as requested
-  const saved = localStorage.getItem('pr-theme') || 'light';
-  if (saved === 'light') {
-    docEl.classList.remove('dark');
-    docEl.classList.add('light');
-  } else {
-    docEl.classList.remove('light');
-    docEl.classList.add('dark');
-  }
-  updateThemeIcon();
-
-  // Toggle handler - toggles class on <html> so CSS theme vars apply
-  toggle.addEventListener('click', () => {
-    if(docEl.classList.contains('light')){
-      docEl.classList.remove('light');
-      docEl.classList.add('dark');
-      localStorage.setItem('pr-theme','dark');
-    } else {
-      docEl.classList.remove('dark');
-      docEl.classList.add('light');
-      localStorage.setItem('pr-theme','light');
-    }
-    updateThemeIcon();
-  });
-
-  function updateThemeIcon(){
-    if(docEl.classList.contains('light')){
-      toggle.textContent = '☀️';
-      miniTheme.textContent = 'Light';
-      toggle.setAttribute('aria-pressed','false');
-    } else {
-      toggle.textContent = '🌙';
-      miniTheme.textContent = 'Dark';
-      toggle.setAttribute('aria-pressed','true');
-    }
-  }
-
-  // offcanvas menu
-  const menu = document.getElementById('menu');
-  const openMenuBtn = document.getElementById('openMenu');
-  const closeMenu = document.getElementById('closeMenu');
-  openMenuBtn.addEventListener('click', () => {
-    menu.classList.add('open'); menu.setAttribute('aria-hidden','false'); openMenuBtn.setAttribute('aria-expanded','true');
-  });
-  closeMenu.addEventListener('click', () => {
-    menu.classList.remove('open'); menu.setAttribute('aria-hidden','true'); openMenuBtn.setAttribute('aria-expanded','false');
-  });
-
-  // start sample functions
-  function startWith(text){
-    // builds quick link to typing test with query (same logic as your original)
-    const url = new URL(window.location.href);
-    const target = url.origin + '/typing-test.html?q=' + encodeURIComponent(text);
-    window.location.href = target;
-  }
-</script>
 </body>
 </html>
